@@ -1,0 +1,14 @@
+@import "tailwindcss";
+html,body,#root{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#091426;color:#F5F0E7;font-family:'Cormorant Garamond',serif}
+.ui{font-family:Inter,sans-serif}.hand{font-family:Caveat,cursive}
+.page{position:absolute;inset:0;overflow-y:auto;display:flex;padding:3rem 1.5rem 5rem}
+.inner{margin:auto;width:100%;max-width:34rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.25rem}
+main{height:100dvh;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none}
+.sky{background:radial-gradient(ellipse at 50% 120%,#10243B,#091426 70%)}
+.btn{font-family:Inter,sans-serif;font-size:.85rem;border:1px solid #C9AD82;color:#C9AD82;border-radius:99px;padding:.8rem 1.5rem}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.star{position:absolute;width:2px;height:2px;border-radius:9px;background:#fff;animation:tw 4s infinite alternate}
+.float{animation:fl 7s ease-in-out infinite alternate}
+.paper{background:#F5F0E7 radial-gradient(#8a715018 1px,transparent 1px) 0 0/4px 4px;color:#2b2925;box-shadow:0 20px 60px #0008}
+@keyframes tw{from{opacity:.1}to{opacity:.8}}@keyframes fl{to{transform:translateY(-9px) scale(1.012)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
