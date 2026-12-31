@@ -16,7 +16,9 @@ const f=(s:number)=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'
 export default function Music({song:s,unlock,next,done}:{song:ReturnType<typeof useSong>,unlock:()=>void,next:()=>void,done:boolean}){
  const [vol,setV]=useState(()=>s.ref.current?.volume??1)
  const [canVol]=useState(()=>{const a=new Audio();a.volume=.5;return a.volume===.5})
- useEffect(()=>{if(done)return;if(s.heard>60)unlock();if(s.missing){const t=setTimeout(unlock,6000);return()=>clearTimeout(t)}},[s.heard,s.missing,done])
+ const [ready,setReady]=useState(done)
+ useEffect(()=>{unlock()},[])
+ useEffect(()=>{if(s.heard>60||s.missing)setReady(true)},[s.heard,s.missing])
  return <><img src={config.image} alt="" className="fixed inset-0 w-full h-full object-cover blur-3xl opacity-30 -z-10"/>
  <div className="float relative w-full max-w-[min(20rem,42vh)] aspect-square shrink-0 overflow-hidden rounded-lg shadow-2xl bg-black">
   <img src={config.image} alt="" className="absolute inset-0 h-full w-full object-cover blur-xl opacity-70"/><img src={config.image} alt="Album art: his eyes with fins and fish" className="relative h-full w-full object-contain"/></div>
@@ -29,4 +31,4 @@ export default function Music({song:s,unlock,next,done}:{song:ReturnType<typeof 
  {canVol&&<label className="flex gap-2 items-center" data-noswipe><Volume2 size={16}/><input aria-label="Volume" type="range" min={0} max={1} step={.05} value={vol} onChange={e=>{setV(+e.target.value);s.ref.current!.volume=+e.target.value}}/></label>}
  {s.missing&&<p role="status" className="ui text-sm">The song isn't here yet, so nothing is playing.</p>}
  <motion.p className="text-xl italic whitespace-pre-line" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:2,duration:2}}>{"You are my favourite portion of that one song.\n\nI listen to the whole song just so that my favourite little portion gets to play.\n\nAnd somehow, every time it plays, I find myself thinking of you."}</motion.p>
- {done&&<button className="btn" onClick={next}>There's more I want to tell you.</button>}</>}
+ {ready&&<button className="btn" onClick={next}>There's more I want to tell you.</button>}</>}
